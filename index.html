@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#e9d7b8">
+<title>surat yang nyasar ke bar — buat kak fika</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Gochi+Hand&family=Instrument+Serif:ital@0;1&display=swap');
+:root{--ink:#302b26;--muted:#756c60;--paper:#f8f0df;--desk:#d9c5a3;--red:#a94f3e;--green:#647a60;--line:rgba(65,53,39,.18);--shadow:0 18px 45px rgba(62,45,25,.16)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.22;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+button{font:inherit;color:inherit}
+button:focus-visible,[tabindex]:focus-visible,textarea:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.site{width:min(100%,1120px);margin:auto;padding:24px 26px 50px;position:relative}
+.masthead{display:flex;justify-content:space-between;align-items:center;gap:10px;border-bottom:1px solid rgba(48,43,38,.35);padding:0 2px 13px;font:11px 'DM Mono',monospace;letter-spacing:.07em;text-transform:uppercase}
+.issue{display:flex;gap:14px;align-items:center}.mast-right{display:flex;align-items:center;gap:16px}.music-toggle{border:1px solid rgba(48,43,38,.45);background:transparent;padding:7px 10px;font:10px 'DM Mono';text-transform:uppercase;cursor:pointer}.music-toggle:hover{background:var(--ink);color:var(--paper)}.dot{width:7px;height:7px;border-radius:50%;background:var(--red);display:inline-block}
+.hero{display:grid;grid-template-columns:1fr 320px;gap:45px;align-items:center;padding:56px 3vw 45px}
+.eyebrow{font:11px 'DM Mono';text-transform:uppercase;letter-spacing:.13em;color:var(--red);display:flex;align-items:center;gap:10px}.eyebrow:before{content:"";width:28px;height:1px;background:var(--red)}
+h1{font:clamp(54px,8vw,100px)/.83 'Instrument Serif';letter-spacing:-.045em;font-weight:400;margin:20px 0}
+h1 em{color:var(--red);font-weight:400}.hero-copy{max-width:480px;color:#554b40;font-size:14px;line-height:1.8}
+.hero-aside{position:relative;min-height:285px;display:grid;place-items:center}
+.postmark{position:absolute;right:4px;top:0;border:1px solid var(--red);color:var(--red);width:86px;height:86px;border-radius:50%;display:grid;place-items:center;text-align:center;font:10px 'DM Mono';transform:rotate(12deg);line-height:1.5}
+.cup-illustration{width:205px;height:210px;position:relative;transform:rotate(-6deg);cursor:pointer;transition:transform .25s}.cup-illustration:hover{transform:rotate(-2deg) translateY(-4px)}
+.cup{position:absolute;left:35px;top:57px;width:132px;height:112px;background:#f2e8d4;border:2px solid var(--ink);border-radius:8px 8px 45px 45px;box-shadow:inset 0 -12px #d9b69a}
+.cup:before{content:"";position:absolute;right:-37px;top:20px;width:43px;height:52px;border:8px solid var(--ink);border-left:0;border-radius:0 30px 30px 0}
+.cup:after{content:"acim";position:absolute;left:42px;top:44px;font:24px 'Gochi Hand';color:var(--red);transform:rotate(-7deg)}
+.coffee{position:absolute;left:42px;top:52px;width:118px;height:14px;border:2px solid var(--ink);border-radius:50%;background:#76513a;z-index:2}
+.steam{position:absolute;top:12px;left:73px;font:35px 'Gochi Hand';color:#786d5c;letter-spacing:12px;transform:rotate(-8deg)}
+.scribble{position:absolute;font:22px 'Gochi Hand';color:var(--red)}.scribble.one{left:0;bottom:27px;transform:rotate(-12deg)}.scribble.two{right:-3px;bottom:4px;transform:rotate(9deg)}
+.entry{max-width:780px;margin:0 auto 42px;position:relative}
+.envelope-stage{min-height:360px;display:grid;place-items:center;position:relative}
+.envelope{width:min(100%,520px);height:300px;position:relative;cursor:pointer;filter:drop-shadow(12px 18px 13px rgba(56,42,25,.18));transition:transform .3s}
+.envelope:hover{transform:translateY(-4px) rotate(.4deg)}
+.env-base{position:absolute;inset:0;background:#b96c53;border:1.5px solid #523c31;border-radius:5px;overflow:hidden}
+.env-base:after{content:"";position:absolute;inset:0;background:linear-gradient(135deg,transparent 49.7%,rgba(70,43,30,.22) 50%,transparent 50.4%),linear-gradient(225deg,transparent 49.7%,rgba(70,43,30,.22) 50%,transparent 50.4%)}
+.env-flap{position:absolute;inset:0 0 auto;height:70%;background:#d48e72;clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .75s cubic-bezier(.2,.7,.2,1);z-index:5}
+.env-front{position:absolute;inset:0;background:linear-gradient(145deg,#cf8065,#b96951);clip-path:polygon(0 100%,0 0,50% 57%,100% 0,100% 100%);z-index:4}
+.letter-peek{position:absolute;left:7%;top:7px;width:86%;height:270px;background:var(--paper);border:1px solid #8b7761;display:flex;justify-content:center;align-items:flex-start;padding:25px 20px;z-index:2;transition:transform .85s cubic-bezier(.2,.7,.2,1)}
+.letter-peek-inner{text-align:center;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:16px 0;width:100%}
+.letter-peek .to{font:12px 'DM Mono';letter-spacing:.12em;text-transform:uppercase;color:var(--red)}
+.letter-peek strong{display:block;font:36px 'Instrument Serif';margin:7px 0}.letter-peek small{font:13px 'Gochi Hand';color:var(--muted)}
+.wax{position:absolute;z-index:7;top:51%;left:50%;transform:translate(-50%,-50%);width:62px;height:62px;border-radius:50%;background:#9c4438;border:1px solid #72372e;color:#f2d7b4;display:grid;place-items:center;font:25px 'Instrument Serif';box-shadow:0 2px 5px #67382f}
+.env-open .env-flap{transform:rotateX(180deg);z-index:1}.env-open .letter-peek{transform:translateY(-175px);z-index:6}.env-open .wax{opacity:0;transition:opacity .2s}.env-open{cursor:default}
+.entry-hint{text-align:center;margin-top:-4px;font:12px 'DM Mono';letter-spacing:.05em;color:#635747}.entry-hint span{color:var(--red)}
+.opened-area{display:none;max-width:790px;margin:25px auto 0;animation:appear .8s ease}.opened-area.visible{display:block}
+@keyframes appear{from{opacity:0;transform:translateY(20px)}to{opacity:1;transform:none}}
+.letter-shell{background:var(--paper);box-shadow:var(--shadow);border:1px solid #b8a78d;position:relative;padding:clamp(22px,5vw,56px);overflow:hidden}
+.letter-shell:before{content:"";position:absolute;inset:0;pointer-events:none;opacity:.28;background:repeating-linear-gradient(0deg,transparent 0 31px,rgba(111,94,67,.12) 32px)}
+.letter-top{position:relative;display:flex;justify-content:space-between;gap:12px;align-items:flex-start;border-bottom:1px solid var(--line);padding-bottom:17px;margin-bottom:30px}
+.letter-brand{font:11px 'DM Mono';letter-spacing:.08em;text-transform:uppercase;color:var(--red)}.letter-date{font:10px 'DM Mono';color:var(--muted);text-align:right}
+.page{position:relative;min-height:330px;display:none;animation:pageIn .35s ease}.page.active{display:block}
+@keyframes pageIn{from{opacity:0;transform:translateX(12px)}to{opacity:1;transform:none}}
+.page h2{font:clamp(34px,5vw,48px)/1 'Instrument Serif';font-weight:400;margin:0 0 22px}.page h2 em{color:var(--red)}
+.page p{font-size:14px;line-height:2;max-width:650px;margin:0 0 16px;color:#50473d}
+.hand{font:23px 'Gochi Hand';color:var(--red)}.page-number{font:11px 'DM Mono';color:#8c7c68}
+.margin-note{border-left:2px solid var(--red);padding:8px 0 8px 15px;margin:25px 0 0 12px;font:17px/1.5 'Gochi Hand';color:#74614d;max-width:360px;transform:rotate(-1deg)}
+.polaroid-row{display:flex;gap:20px;flex-wrap:wrap;margin:26px 0 8px}
+.polaroid{width:150px;background:#fffdf5;padding:9px 9px 26px;box-shadow:2px 5px 12px #6a54352b;transform:rotate(-4deg);border:0;cursor:pointer;text-align:left;transition:.2s}
+.polaroid:nth-child(2){transform:rotate(3deg);margin-top:13px}.polaroid:hover,.polaroid.revealed{transform:translateY(-5px) rotate(0)}
+.polaroid-art{height:105px;background:#e5c8a9;display:grid;place-items:center;font-size:39px;position:relative;overflow:hidden}.polaroid-art:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(135deg,transparent 0 9px,#ffffff20 10px 11px)}
+.polaroid label{display:block;font:15px 'Gochi Hand';text-align:center;margin-top:8px;cursor:pointer}
+.polaroid small{display:none;font:11px/1.5 'DM Sans';text-align:center;color:#695b49;margin:8px 2px 0}.polaroid.revealed small{display:block}
+.sticker{display:inline-block;font:17px 'Gochi Hand';color:var(--red);border:1px dashed var(--red);padding:7px 12px;transform:rotate(3deg);margin:8px 0}
+.memory-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+.memory{border:1px solid #c9b99e;background:#f3e8d2;padding:14px 10px;text-align:center;cursor:pointer;min-height:112px;transition:.2s}
+.memory:hover,.memory.selected{background:#e8d6b7;transform:translateY(-3px);border-color:var(--red)}
+.memory .symbol{font-size:23px;display:block;margin-bottom:8px}.memory b{font:15px 'Gochi Hand';display:block}.memory small{display:none;font-size:11px;line-height:1.5;margin-top:8px;color:#5f5346}.memory.selected small{display:block}
+.reply-card{background:#e8ddc5;border:1px solid #b6a589;padding:20px;margin-top:22px;position:relative}
+.reply-card label{display:block;font:11px 'DM Mono';text-transform:uppercase;letter-spacing:.08em;margin-bottom:10px}
+.reply-card textarea{width:100%;min-height:105px;resize:vertical;border:1px solid #b6a589;background:#fffaf0;padding:12px;font:14px/1.6 'DM Sans';color:var(--ink);border-radius:0}
+.reply-actions{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-top:12px;flex-wrap:wrap}
+.reply-actions small{font:10px 'DM Mono';color:#756c60}
+.wa-btn{background:var(--green);color:white;border:1px solid #43563f;padding:12px 16px;font:11px 'DM Mono';text-transform:uppercase;cursor:pointer;transition:.2s}.wa-btn:hover{background:#4d6549;transform:translateY(-2px)}
+.signoff{font:28px 'Gochi Hand';color:var(--red);margin-top:26px}
+.page-nav{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:14px;border-top:1px solid var(--line);padding-top:20px;margin-top:24px;position:relative;width:100%}
+.nav-btn{min-width:0;max-width:100%;border:1px solid #776955;background:transparent;padding:12px 14px;font:11px 'DM Mono';text-transform:uppercase;cursor:pointer;transition:.2s;white-space:nowrap}
+.nav-btn:first-child{justify-self:start}.nav-btn:last-child{justify-self:end}
+.nav-btn:hover:not(:disabled){background:var(--ink);color:var(--paper)}.nav-btn:disabled{opacity:.3;cursor:not-allowed}
+.nav-center{display:flex;flex-direction:column;align-items:center;gap:8px;min-width:0}
+.progress{display:flex;gap:5px;align-items:center;justify-content:center}.progress button{width:17px;height:4px;padding:0;border:0;background:#c8b99f;cursor:pointer;transition:.2s}.progress button.on{background:var(--red);width:27px}
+.page-count{font:10px 'DM Mono';color:#8c7c68;white-space:nowrap}
+.read-tools{display:flex;justify-content:flex-end;gap:8px;margin-top:15px;position:relative}
+.tool-btn{border:0;background:transparent;color:#796a56;font:11px 'DM Mono';text-decoration:underline;text-underline-offset:3px;cursor:pointer;padding:5px}
+.footer{max-width:790px;margin:35px auto 0;display:flex;justify-content:space-between;gap:12px;font:10px 'DM Mono';text-transform:uppercase;color:#695b49;border-top:1px solid rgba(48,43,38,.3);padding-top:13px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translate(-50%,20px);background:var(--ink);color:var(--paper);padding:12px 17px;font:12px 'DM Mono';opacity:0;pointer-events:none;transition:.25s;z-index:20;text-align:center;width:max-content;max-width:90vw}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+.confetti{position:fixed;top:-15px;width:7px;height:12px;z-index:30;pointer-events:none;animation:fall 2.7s linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg);opacity:0}}
+@media(max-width:700px){
+ .site{padding:17px 15px 35px}.masthead{font-size:9px}.issue{gap:8px}.mast-right{gap:8px}.music-toggle{padding:7px 8px;font-size:9px}
+ .hero{grid-template-columns:1fr;gap:0;padding:45px 5px 20px}.hero-aside{min-height:200px;transform:scale(.85);margin-top:-8px}.hero-copy{font-size:13px}
+ .envelope-stage{min-height:285px}.envelope{height:235px;width:min(100%,440px)}.letter-peek{height:210px}.env-open .letter-peek{transform:translateY(-135px)}
+ .letter-shell{padding:23px 19px}.page{min-height:370px}.page p{font-size:13px;line-height:1.9}.letter-top{margin-bottom:23px}
+ .page-nav{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px 8px;padding-top:16px}
+ .nav-center{grid-column:1/-1;grid-row:1;flex-direction:row;justify-content:center;gap:12px}
+ .nav-btn{grid-row:2;width:100%;padding:12px 7px;font-size:10px}
+ .nav-btn:first-child{grid-column:1;justify-self:stretch}.nav-btn:last-child{grid-column:2;justify-self:stretch}
+ .progress{gap:6px}.progress button{width:18px}.progress button.on{width:25px}
+ .memory-grid{grid-template-columns:1fr 1fr}.footer{font-size:9px}
+}
+@media(max-width:360px){.letter-shell{padding:19px 14px}.nav-btn{font-size:9px;padding:11px 4px}.progress{gap:4px}.progress button{width:14px}.progress button.on{width:22px}.page-count{font-size:9px}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;transition-duration:.01ms!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<main class="site">
+ <header class="masthead"><div class="issue"><span class="dot"></span><span>catatan kecil dari balik bar</span></div><div class="mast-right"><span>volume 08 / august '27</span><button class="music-toggle" id="musicToggle" type="button" aria-label="putar musik">♫ <span id="musicLabel">putar lagu</span></button></div></header>
+ <section class="hero">
+  <div><div class="eyebrow">personal mail · bukan nota pesanan</div><h1>surat yang<br>nyasar ke <em>bar.</em></h1><p class="hero-copy">buat kak fika. bukan surat penting soal stok, bukan juga laporan closing. kali ini isinya sesuatu yang lebih penting: ucapan dari acim, junior barista yang masih terus belajar.</p></div>
+  <div class="hero-aside" aria-hidden="true"><div class="postmark">POST<br>FROM<br>ACIM<br>✳ 2027</div><div class="cup-illustration" id="cup"><div class="steam">〰 〰</div><div class="coffee"></div><div class="cup"></div><div class="scribble one">one for you!</div><div class="scribble two">☼</div></div></div>
+ </section>
+ <section class="entry" aria-label="amplop surat"><div class="envelope-stage"><div class="envelope" id="envelope" role="button" tabindex="0" aria-label="buka amplop surat">
+  <div class="env-base"></div><div class="letter-peek"><div class="letter-peek-inner"><span class="to">to: kak fika</span><strong>happy birthday.</strong><small>ada beberapa hal yang pengen gua sampein...</small></div></div><div class="env-flap"></div><div class="env-front"></div><div class="wax">a.</div>
+ </div></div><div class="entry-hint" id="hint"><span>klik / tap</span> bagian amplop buat buka surat</div></section>
+
+ <section class="opened-area" id="openedArea">
+  <article class="letter-shell" id="letterShell">
+   <div class="letter-top"><div class="letter-brand">✳ surat pribadi / acim</div><div class="letter-date">jakarta<br>agustus 2027</div></div>
+   <section class="page active" data-page="0">
+    <div class="page-number">halaman 01 — pembuka</div><h2>haloo, <em>kak fika.</em></h2>
+    <p>selamat ulang tahun ya, kak!! 🎂</p><p>hari ini nggak ada briefing, nggak ada bahas operasional, dan untuk sementara nggak perlu mikirin bar dulu. hari ini giliran lu yang dapet ucapan dan dirayain.</p>
+    <p>gua nggak jago bikin kata-kata yang puitis-puitis banget, jadi gua tulis aja apa yang emang pengen gua sampein. semoga surat kecil ini nggak berasa kayak pengumuman dari grup kerja wkwk.</p><div class="margin-note">“tenang, kak. ini bukan checklist opening.”</div>
+   </section>
+   <section class="page" data-page="1">
+    <div class="page-number">halaman 02 — sedikit kilas balik</div><h2>masih inget <em>23 november?</em></h2>
+    <p>tanggal 23 november 2026 jadi awal gua mulai training. waktu itu gua bahkan belum bisa disebut junior barista, kak. itu pertama kalinya gua kerja sebagai barista, jadi semuanya masih baru buat gua. gua masih belajar dari awal, mulai dari workflow, standar minuman, sampai hal-hal kecil yang ternyata penting banget pas kerja di bar.</p>
+    <p>dari situ gua mulai kenal lebih jauh sama dunia barista. sampai sekarang pun gua masih belajar. kadang udah paham, kadang masih perlu diingetin, kadang otak gua kayak lagi buffering pas kondisi rame. tapi pelan-pelan gua mulai berkembang dari orang yang benar-benar baru di dunia barista.</p>
+    <div class="polaroid-row">
+     <button class="polaroid" type="button"><span class="polaroid-art">☕</span><label>first days at the bar</label><small>awal-awal masih adaptasi sama ritme kerja.</small></button>
+     <button class="polaroid" type="button"><span class="polaroid-art">✎</span><label>still learning, kak</label><small>catatan kecil: jangan berhenti belajar.</small></button>
+    </div><span class="sticker">arsip kecil: 23.11.26 ✦</span>
+   </section>
+   <section class="page" data-page="2">
+    <div class="page-number">halaman 03 — pesan buat headbar</div><h2>makasih udah <em>ngarahin.</em></h2>
+    <p>gua mau bilang makasih karena selama gua belajar di sini, lu udah jadi salah satu orang yang ngasih arahan dan ilmu soal kerjaan barista. makasih udah ngasih tau kalau ada yang kurang tepat, ngajarin hal yang belum gua ngerti, dan bantu gua buat lebih paham sama tanggung jawab di bar.</p>
+    <p>gua tau jadi headbar juga bukan kerjaan yang isinya gampang terus. ada banyak hal yang harus dipikirin dan diberesin. semoga semua usaha lu selama ini juga dihargai, bukan cuma pas ada yang butuh bantuan aja.</p>
+    <p>gua mungkin belum jadi junior yang paling sat-set, tapi gua bakal terus berusaha berkembang dan nggak nyia-nyiain ilmu yang udah lu kasih.</p><div class="margin-note">dari junior yang masih suka nanya “kak, ini gimana?”</div>
+   </section>
+   <section class="page" data-page="3">
+    <div class="page-number">halaman 04 — catatan kecil</div><h2>beberapa hal yang <em>gua hargai.</em></h2>
+    <p>ini bukan penilaian kerja, tenang aja wkwk. cuma beberapa hal yang mungkin kelihatan sederhana, tapi berarti buat junior yang lagi belajar.</p>
+    <div class="memory-grid">
+     <button class="memory" type="button"><span class="symbol">🧭</span><b>arahan</b><small>jadi lebih tau harus mulai belajar dari mana.</small></button>
+     <button class="memory" type="button"><span class="symbol">☕</span><b>ilmu bar</b><small>hal teknis kecil yang lama-lama jadi bekal.</small></button>
+     <button class="memory" type="button"><span class="symbol">✦</span><b>pengalaman</b><small>tiap shift ada aja hal baru yang bisa dipelajari.</small></button>
+    </div><div class="margin-note">tap tiap kartu kecilnya. ada catatan di baliknya.</div>
+   </section>
+   <section class="page" data-page="4">
+    <div class="page-number">halaman 05 — doa yang nggak ribet</div><h2>semoga banyak hal <em>baik.</em></h2>
+    <p>semoga lu selalu sehat, makin lancar rezekinya, dimudahin semua urusannya, dan dikelilingi orang-orang yang tulus sama lu.</p>
+    <p>semoga hal-hal yang lagi lu kejar bisa satu per satu tercapai. semoga ada lebih banyak hari yang bikin lu seneng, lebih banyak alasan buat ketawa, dan waktu istirahat yang bener-bener jadi waktu istirahat.</p>
+    <p>dan semoga kalau lagi capek sama segala urusan kerjaan, lu tetap inget kalau hidup nggak cuma soal shift, stok, mesin, dan closing. masih banyak hal seru di luar sana yang nunggu buat dinikmatin.</p><div class="signoff">sekali lagi, happy birthday kak fika! ♡</div>
+   </section>
+   <section class="page" data-page="5">
+    <div class="page-number">halaman 06 — halaman terakhir</div><h2>sekarang giliran <em>lu.</em></h2>
+    <p>gua udah cukup banyak ngomong. sekarang gua pengen kasih satu halaman buat lu juga. kalau ada pesan, kesan, wejangan buat junior lu, atau sekadar mau ngeledek acim, tulis aja di bawah.</p>
+    <p>pesannya bakal kebuka di whatsapp dalam bentuk draft, jadi lu bisa cek dulu sebelum dikirim. nggak ada yang otomatis terkirim, santai aja.</p>
+    <div class="reply-card"><label for="replyText">balasan dari kak fika buat acim</label><textarea id="replyText" placeholder="contoh: makasih cim, semangat terus ya. jangan lupa belajar dan jangan telat wkwk..."></textarea><div class="reply-actions"><small>✳ tulis sesuka lu, kak.</small><button class="wa-btn" id="sendReply">kirim lewat whatsapp ↗</button></div></div>
+    <div class="signoff">with respect,<br>acim — junior barista</div>
+   </section>
+   <nav class="page-nav" aria-label="navigasi halaman surat">
+    <button class="nav-btn" id="prev" disabled>← sebelumnya</button>
+    <div class="nav-center"><div class="progress" id="progress" aria-label="pilih halaman"><button class="on" aria-label="halaman 1"></button><button aria-label="halaman 2"></button><button aria-label="halaman 3"></button><button aria-label="halaman 4"></button><button aria-label="halaman 5"></button><button aria-label="halaman 6"></button></div><span class="page-count" id="pageCount">01 / 06</span></div>
+    <button class="nav-btn" id="next">selanjutnya →</button>
+   </nav>
+   <div class="read-tools"><button class="tool-btn" id="markRead">♡ tandai sudah dibaca</button><button class="tool-btn" id="backTop">↑ kembali ke atas</button></div>
+  </article>
+ </section>
+ <footer class="footer"><span>made by acim, with respect.</span><span>no. 023 / personal copy</span></footer>
+</main>
+<audio id="bgMusic" preload="none" loop><source src="Melly_Goeslaw_-_Bimbang_(mp3.pm).mp3" type="audio/mpeg"></audio>
+<div class="toast" id="toast" role="status"></div>
+<script>
+const envelope=document.getElementById('envelope'),openedArea=document.getElementById('openedArea'),hint=document.getElementById('hint');
+let opened=false,current=0,touchStartX=0,musicStarted=false;
+const pages=[...document.querySelectorAll('.page')],prev=document.getElementById('prev'),next=document.getElementById('next');
+const count=document.getElementById('pageCount'),dots=[...document.querySelectorAll('#progress button')];
+function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.classList.remove('show'),2500)}
+const bgMusic=document.getElementById('bgMusic');
+const musicToggle=document.getElementById('musicToggle');
+const musicLabel=document.getElementById('musicLabel');
+async function playMusic(){
+ try{
+  await bgMusic.play();
+  musicStarted=true;
+  musicLabel.textContent='jeda lagu';
+  musicToggle.setAttribute('aria-label','jeda musik');
+ }catch(err){
+  musicLabel.textContent='musik belum siap';
+  toast('taruh file MP3 di folder yang sama dengan HTML, lalu buka surat lagi.');
+ }
+}
+function pauseMusic(){
+ bgMusic.pause();musicLabel.textContent='putar lagu';musicToggle.setAttribute('aria-label','putar musik');
+}
+function openLetter(){
+ if(opened)return;
+ opened=true;envelope.classList.add('env-open');
+ hint.textContent='suratnya kebuka. lanjut baca pelan-pelan ya.';
+ playMusic();
+ setTimeout(()=>{openedArea.classList.add('visible');openedArea.scrollIntoView({behavior:'smooth',block:'start'})},450);
+}
+envelope.addEventListener('click',openLetter);
+envelope.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+musicToggle.addEventListener('click',()=>{if(bgMusic.paused)playMusic();else pauseMusic()});
+bgMusic.addEventListener('play',()=>{musicLabel.textContent='jeda lagu';musicToggle.setAttribute('aria-label','jeda musik')});
+bgMusic.addEventListener('pause',()=>{musicLabel.textContent='putar lagu';musicToggle.setAttribute('aria-label','putar musik')});
+function showPage(n){
+ current=Math.max(0,Math.min(pages.length-1,n));
+ pages.forEach((p,i)=>p.classList.toggle('active',i===current));
+ dots.forEach((d,i)=>{d.classList.toggle('on',i===current);d.setAttribute('aria-current',i===current?'page':'false')});
+ prev.disabled=current===0;next.disabled=current===pages.length-1;
+ next.textContent=current===pages.length-1?'selesai ✓':'selanjutnya →';
+ count.textContent=String(current+1).padStart(2,'0')+' / '+String(pages.length).padStart(2,'0');
+}
+prev.addEventListener('click',()=>showPage(current-1));
+next.addEventListener('click',()=>{if(current<pages.length-1)showPage(current+1);else toast('makasih udah baca suratnya, kak fika ♡')});
+dots.forEach((d,i)=>d.addEventListener('click',()=>showPage(i)));
+document.querySelectorAll('.polaroid').forEach(card=>card.addEventListener('click',()=>card.classList.toggle('revealed')));
+document.querySelectorAll('.memory').forEach(card=>card.addEventListener('click',()=>card.classList.toggle('selected')));
+document.getElementById('markRead').addEventListener('click',e=>{e.currentTarget.textContent='✓ surat sudah dibaca';toast('cap “sudah dibaca” berhasil ditempel ✦')});
+document.getElementById('backTop').addEventListener('click',()=>document.querySelector('.masthead').scrollIntoView({behavior:'smooth'}));
+document.getElementById('cup').addEventListener('click',()=>toast('satu kopi spesial buat kak fika ☕'));
+document.getElementById('sendReply').addEventListener('click',()=>{
+ const msg=document.getElementById('replyText').value.trim();
+ if(!msg){toast('isi pesannya dulu, kak. masa surat balasan kosong 😭');document.getElementById('replyText').focus();return}
+ const text='balasan dari kak fika buat acim:\\n\\n'+msg+'\\n\\n— dikirim dari surat ulang tahun kak fika';
+ window.open('https://wa.me/?text='+encodeURIComponent(text),'_blank','noopener,noreferrer');
+});
+const shell=document.getElementById('letterShell');
+shell.addEventListener('touchstart',e=>{touchStartX=e.changedTouches[0].screenX},{passive:true});
+shell.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-touchStartX;if(Math.abs(dx)>65){if(dx<0)showPage(current+1);else showPage(current-1)}},{passive:true});
+showPage(0);
+</script>
+</body>
+</html>
